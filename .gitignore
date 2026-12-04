@@ -1,0 +1,15 @@
+# Dados locais e banco embarcado (LGPD)
+data/
+*.mv.db
+*.trace.db
+
+# Build e empacotamento
+target/
+dist/
+
+# IDEs e sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <persistence-unit name="EstoqueTIPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>br.edu.unifan.estoqueti.model.Categoria</class>
+        <class>br.edu.unifan.estoqueti.model.Fornecedor</class>
+        <class>br.edu.unifan.estoqueti.model.Responsavel</class>
+        <class>br.edu.unifan.estoqueti.model.Tag</class>
+        <class>br.edu.unifan.estoqueti.model.ItemEstoque</class>
+        <class>br.edu.unifan.estoqueti.model.EquipamentoTI</class>
+        <class>br.edu.unifan.estoqueti.model.PerifericoConsumivel</class>
+        <class>br.edu.unifan.estoqueti.model.LicencaSoftware</class>
+        <class>br.edu.unifan.estoqueti.model.Movimentacao</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:file:./data/estoque_ti;AUTO_SERVER=TRUE"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <property name="hibernate.connection.provider_class" value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
+            <property name="hibernate.hikari.maximumPoolSize" value="10"/>
+            <property name="hibernate.hikari.minimumIdle" value="1"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <persistence-unit name="EstoqueTITestPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>br.edu.unifan.estoqueti.model.Categoria</class>
+        <class>br.edu.unifan.estoqueti.model.Fornecedor</class>
+        <class>br.edu.unifan.estoqueti.model.Responsavel</class>
+        <class>br.edu.unifan.estoqueti.model.Tag</class>
+        <class>br.edu.unifan.estoqueti.model.ItemEstoque</class>
+        <class>br.edu.unifan.estoqueti.model.EquipamentoTI</class>
+        <class>br.edu.unifan.estoqueti.model.PerifericoConsumivel</class>
+        <class>br.edu.unifan.estoqueti.model.LicencaSoftware</class>
+        <class>br.edu.unifan.estoqueti.model.Movimentacao</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:estoque_ti_test;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <property name="hibernate.connection.provider_class" value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
+            <property name="hibernate.hikari.maximumPoolSize" value="10"/>
+            <property name="hibernate.hikari.minimumIdle" value="1"/>
+            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
+            <property name="hibernate.show_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>

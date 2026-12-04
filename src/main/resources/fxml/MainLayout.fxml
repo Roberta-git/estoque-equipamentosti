@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1220" prefHeight="760"
+            fx:controller="br.edu.unifan.estoqueti.controller.MainLayoutController">
+
+    <left>
+        <VBox prefWidth="225" styleClass="sidebar">
+            <Label text="EstoqueTI" styleClass="brand-title"/>
+            <Label text="VB Alimentos • Gestão TI" styleClass="brand-subtitle"/>
+            <Separator opacity="0.25"/>
+
+            <Button fx:id="btnDashboard" text="Dashboard" maxWidth="Infinity"
+                    styleClass="nav-button" onAction="#abrirDashboard"/>
+            <Button fx:id="btnEstoque" text="Estoque TI" maxWidth="Infinity"
+                    styleClass="nav-button" onAction="#abrirEstoque"/>
+            <Button fx:id="btnMovimentacoes" text="Movimentações" maxWidth="Infinity"
+                    styleClass="nav-button" onAction="#abrirMovimentacoes"/>
+            <Button fx:id="btnCadastros" text="Cadastros Auxiliares" maxWidth="Infinity"
+                    styleClass="nav-button" onAction="#abrirCadastros"/>
+            <Button fx:id="btnRelatorios" text="Relatórios e Backup" maxWidth="Infinity"
+                    styleClass="nav-button" onAction="#abrirRelatorios"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="UNIFAN • POO II (Java 21)" styleClass="brand-subtitle"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="conteudoPrincipal" styleClass="content-area"/>
+    </center>
+</BorderPane>

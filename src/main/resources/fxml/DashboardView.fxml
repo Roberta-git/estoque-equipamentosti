@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" prefWidth="980" prefHeight="680"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.edu.unifan.estoqueti.controller.DashboardController">
+
+    <VBox spacing="16">
+        <padding><Insets top="4" right="8" bottom="12" left="4"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Dashboard do Estoque de TI" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Atualizar" styleClass="btn-secondary" onAction="#atualizarDados"/>
+        </HBox>
+
+        <HBox spacing="16">
+            <VBox styleClass="card, kpi-card-blue" spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="TOTAL DE ITENS CADASTRADOS" styleClass="kpi-label"/>
+                <Label fx:id="lblTotalItens" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="card, kpi-card-green" spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="ITENS DISPONÍVEIS" styleClass="kpi-label"/>
+                <Label fx:id="lblDisponiveis" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="card, kpi-card-amber" spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="EM USO / ALOCADOS" styleClass="kpi-label"/>
+                <Label fx:id="lblEmUso" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="card, kpi-card-red" spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="ALERTAS DE ESTOQUE CRÍTICO" styleClass="kpi-label"/>
+                <Label fx:id="lblCriticos" text="0" styleClass="kpi-value-alert"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="16">
+            <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="450">
+                <Label text="Distribuição por Status" styleClass="section-title"/>
+                <StackPane fx:id="paneStatus2D" minHeight="220" prefHeight="230"/>
+            </VBox>
+            <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="470">
+                <Label text="Itens por Categoria" styleClass="section-title"/>
+                <StackPane fx:id="paneCategorias2D" minHeight="220" prefHeight="230"/>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="card" spacing="10">
+            <Label text="Periféricos e Consumíveis Abaixo ou no Limite do Estoque Mínimo" styleClass="section-title"/>
+            <TableView fx:id="tblCriticos" minHeight="165" prefHeight="180">
+                <columns>
+                    <TableColumn fx:id="colSku" text="SKU" prefWidth="120"/>
+                    <TableColumn fx:id="colNome" text="Item" prefWidth="260"/>
+                    <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="160"/>
+                    <TableColumn fx:id="colAtual" text="Qtd. Atual" prefWidth="110"/>
+                    <TableColumn fx:id="colMinimo" text="Est. Mínimo" prefWidth="110"/>
+                    <TableColumn fx:id="colUnidade" text="Unid." prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox styleClass="card" spacing="10">
+            <Label text="Últimas Movimentações Registradas" styleClass="section-title"/>
+            <TableView fx:id="tblUltimasMovs" minHeight="165" prefHeight="180">
+                <columns>
+                    <TableColumn fx:id="colMovData" text="Data / Hora" prefWidth="140"/>
+                    <TableColumn fx:id="colMovTipo" text="Tipo" prefWidth="160"/>
+                    <TableColumn fx:id="colMovItem" text="Item" prefWidth="280"/>
+                    <TableColumn fx:id="colMovQtd" text="Qtd." prefWidth="70"/>
+                    <TableColumn fx:id="colMovResp" text="Responsável / Setor" prefWidth="230"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>
